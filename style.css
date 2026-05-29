@@ -1,0 +1,620 @@
+/* ============================================================
+   style.css  –  Notebook Portfolio Stylesheet
+   ============================================================
+   Sections:
+     1. CSS Variables & Reset
+     2. Desk (background surface)
+     3. Notebook & Page Shell
+     4. Ruled-paper lines & Margin line
+     5. Spiral binding
+     6. Page faces (front / back)
+     7. Page-turn animation (flip effect)
+     8. Page content – shared
+     9. Page 1 – Cover / Personal Details
+    10. Page 2 – Education
+    11. Page 3 – Work Experience
+    12. Page 4 – Projects
+    13. Navigation buttons
+    14. Page-indicator dots
+    15. Scrollbar & utility
+    16. Responsive (mobile)
+   ============================================================ */
+
+
+/* ─────────────────────────────────────────────────────────────
+   1. CSS VARIABLES & RESET
+───────────────────────────────────────────────────────────── */
+:root {
+  /* Paper colours */
+  --paper-bg: #fdf8f0;        /* warm off-white, like old paper */
+  --paper-shadow: #e8dcc8;    /* slightly darker for depth */
+  --ruled-line: #cce0f5;      /* pale blue ruled lines */
+  --margin-color: #f4a0a0;    /* red margin line */
+
+  /* Ink colours */
+  --ink-dark: #1a1a2e;        /* deep navy for headings */
+  --ink-mid: #3d3d5c;         /* softer dark for body text */
+  --ink-light: #6b6b8a;       /* light tone for meta info */
+  --accent: #c8603a;          /* rust/orange – like an old pen */
+  --accent-2: #3a6cc8;        /* blue-ink accent for links */
+
+  /* Badge */
+  --badge-bg: #1a1a2e;
+  --badge-text: #fdf8f0;
+
+  /* Layout */
+  --page-width: 620px;
+  --page-height: 800px;
+  --spiral-width: 36px;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+/* Universal reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #4a3728;           /* dark wood desk colour */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   2. DESK SURFACE
+   The "wooden desk" area that frames the notebook
+───────────────────────────────────────────────────────────── */
+.desk {
+  /* Radial gradient to give the desk a light-source feel */
+  background: radial-gradient(ellipse at 40% 30%, #6b4f3a, #2c1e14);
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  gap: 24px;
+  /* Subtle wood-grain texture via repeating gradient */
+  background-image:
+    radial-gradient(ellipse at 40% 30%, #6b4f3a, #2c1e14),
+    repeating-linear-gradient(
+      92deg,
+      transparent,
+      transparent 60px,
+      rgba(0,0,0,0.04) 60px,
+      rgba(0,0,0,0.04) 61px
+    );
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   3. NOTEBOOK & PAGE SHELL
+───────────────────────────────────────────────────────────── */
+.notebook {
+  position: relative;
+  width: var(--page-width);
+  height: var(--page-height);
+  /* perspective here makes child rotateY() look 3D */
+  perspective: 1200px;
+  filter: drop-shadow(6px 8px 20px rgba(0,0,0,0.55));
+}
+
+/* Each .page sits absolutely inside the notebook */
+.page {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   4. RULED PAPER LINES & MARGIN LINE
+───────────────────────────────────────────────────────────── */
+
+/* Creates horizontal ruled lines across the page via repeating gradient */
+.ruled-lines {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;          /* never block clicks */
+  border-radius: inherit;
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,             /* space between lines */
+    var(--ruled-line) 31px,
+    var(--ruled-line) 32px        /* 1px line */
+  );
+  background-position: 0 48px;   /* push first line down a bit */
+  opacity: 0.55;
+  z-index: 0;
+}
+
+/* Vertical red margin line (like a real notebook) */
+.margin-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--spiral-width);     /* just after the spiral gutter */
+  width: 2px;
+  background: var(--margin-color);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   5. SPIRAL BINDING
+   Six small circles along the left edge, like a spiral notebook
+───────────────────────────────────────────────────────────── */
+.spiral {
+  position: absolute;
+  top: 0; left: 0;
+  width: var(--spiral-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 20px 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Each circle is a <span> inside .spiral */
+.spiral span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b0b0b0, #6e6e6e);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3);
+  border: 2px solid #999;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   6. PAGE FACES
+   Each .page is a single flat element — no front/back faces.
+   Pages are shown/hidden and animated by JavaScript directly.
+   The .notebook has perspective so the rotateY flip looks 3D.
+───────────────────────────────────────────────────────────── */
+.page-face {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--paper-bg);
+  border-radius: 2px 8px 8px 2px;
+  overflow: hidden;
+  border: 1px solid var(--paper-shadow);
+}
+
+/* Back face: no extra rotation needed — JS handles show/hide */
+.page-face.back {
+  /* intentionally empty — back face is just paper decoration */
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   7. PAGE ELEMENT & ANIMATION
+   Each .page is positioned absolutely in the notebook.
+   JS drives the transform and opacity — CSS just provides
+   the perspective context on .notebook.
+───────────────────────────────────────────────────────────── */
+
+/* Perspective on the notebook makes rotateY look 3D */
+.notebook {
+  perspective: 1200px;
+}
+
+.page {
+  /* All pages stack on top of each other */
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  /* transform-origin center so the page spins around its middle */
+  transform-origin: center center;
+  /* JS will set display:none on hidden pages */
+  display: none;
+}
+
+/* Only page 1 visible at start — JS overrides this */
+#page-1 { display: block; }
+
+
+/* ─────────────────────────────────────────────────────────────
+   8. PAGE CONTENT – SHARED STYLES
+───────────────────────────────────────────────────────────── */
+.page-content {
+  position: relative;
+  z-index: 2;                      /* above ruled lines */
+  padding: 40px 36px 40px calc(var(--spiral-width) + 20px);
+  height: 100%;
+  overflow-y: auto;                /* scroll if content is tall */
+  color: var(--ink-dark);
+}
+
+/* Hide scrollbar visually but keep scrollability */
+.page-content::-webkit-scrollbar { width: 4px; }
+.page-content::-webkit-scrollbar-thumb { background: var(--paper-shadow); border-radius: 4px; }
+
+/* Section main title (e.g. "Education & Qualification") */
+.page-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  color: var(--accent);
+  margin-bottom: 22px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* Horizontal rule / divider between entries */
+.divider {
+  height: 1px;
+  background: var(--ruled-line);
+  margin: 16px 0;
+}
+
+/* Badge pill (e.g. degree name, job title) */
+.badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-right: 8px;
+}
+
+/* Centered note on back faces */
+.center-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.back-note {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   9. PAGE 1 – COVER / PERSONAL DETAILS
+───────────────────────────────────────────────────────────── */
+
+/* Profile photo circular frame */
+.profile-pic-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+
+/* Full name heading */
+.name-heading {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-dark);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+/* Subtitle / job title below the name */
+.tagline {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 120px;
+}
+
+/* "Personal Details" section sub-heading */
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--accent);
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  margin-bottom: 14px;
+  
+}
+
+/* List of personal details (address, email, etc.) */
+.details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+.detail-icon { font-size: 1rem; flex-shrink: 0; }
+
+/* LinkedIn link */
+.details-list a {
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+.details-list a:hover { text-decoration: underline; }
+
+
+/* ─────────────────────────────────────────────────────────────
+   10. PAGE 2 – EDUCATION
+───────────────────────────────────────────────────────────── */
+.edu-block { margin-bottom: 4px; }
+
+/* College / school name */
+.edu-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--ink-dark);
+  margin-bottom: 6px;
+}
+
+/* Row: badge + place */
+.edu-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.edu-place {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+}
+
+/* Graduation year / percentage */
+.edu-duration {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+
+/* Short description paragraph */
+.edu-desc {
+  font-size: 0.87rem;
+  color: var(--ink-mid);
+  line-height: 1.6;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   11. PAGE 3 – WORK EXPERIENCE
+───────────────────────────────────────────────────────────── */
+.job-block { margin-bottom: 4px; }
+
+/* Company name */
+.company-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--ink-dark);
+  margin-bottom: 6px;
+}
+
+/* Row: badge + duration */
+.job-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.job-duration {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+}
+
+/* Bullet list of responsibilities */
+.job-desc {
+  list-style: disc;
+  padding-left: 18px;
+  font-size: 0.87rem;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   12. PAGE 4 – PROJECTS
+───────────────────────────────────────────────────────────── */
+.project-block { margin-bottom: 4px; }
+
+/* Project heading */
+.project-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--ink-dark);
+  margin-bottom: 4px;
+}
+
+/* Tech stack tags */
+.project-tech {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Project paragraph description */
+.project-desc {
+  font-size: 0.87rem;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   13. NAVIGATION BUTTONS
+───────────────────────────────────────────────────────────── */
+
+/* Base button style */
+.nav-btn {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border: 2px solid var(--ink-dark);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ink-dark);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.nav-btn:hover {
+  background: var(--ink-dark);
+  color: var(--paper-bg);
+  transform: translateY(-1px);
+}
+.nav-btn:active { transform: translateY(0); }
+
+/* Single "next" button – bottom right of page */
+.next-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  z-index: 5;
+}
+
+/* Group with prev + next (or prev + end-label) – spread across bottom */
+.nav-group {
+  position: absolute;
+  bottom: 24px;
+  left: calc(var(--spiral-width) + 20px);
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+/* End-of-portfolio label on last page */
+.end-label {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   14. PAGE-INDICATOR DOTS
+   Small dots below the notebook showing which page is active
+───────────────────────────────────────────────────────────── */
+.page-indicator {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Active dot is white and slightly larger */
+.dot.active {
+  background: #fff;
+  transform: scale(1.35);
+}
+.dot:hover { background: rgba(255,255,255,0.65); }
+
+
+/* ─────────────────────────────────────────────────────────────
+   15. UTILITY
+───────────────────────────────────────────────────────────── */
+
+/* Make sure absolutely-positioned elements inside pages don't overflow */
+.page, .page-face { overflow: hidden; }
+
+
+/* ─────────────────────────────────────────────────────────────
+   16. RESPONSIVE – MOBILE
+   On small screens the notebook shrinks to fit the viewport.
+───────────────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  :root {
+    --page-width: 100vw;          /* fill screen width */
+    --page-height: 88vh;          /* fill most of screen height */
+    --spiral-width: 28px;
+  }
+
+  .desk {
+    padding: 12px 0;
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+
+  .name-heading  { font-size: 1.65rem; }
+  .page-title    { font-size: 1.4rem; }
+  .edu-name,
+  .company-name,
+  .project-name  { font-size: 1rem; }
+
+  .page-content {
+    padding: 28px 16px 80px calc(var(--spiral-width) + 12px);
+  }
+
+  /* Stack nav-group on tiny screens */
+  .nav-group {
+    left: calc(var(--spiral-width) + 10px);
+    right: 10px;
+    gap: 8px;
+  }
+
+  .spiral span { width: 14px; height: 14px; }
+}
+
+@media (max-width: 400px) {
+  .name-heading  { font-size: 1.35rem; }
+  .tagline       { font-size: 0.78rem; }
+  .nav-btn       { font-size: 0.72rem; padding: 6px 12px; }
+}
+
+

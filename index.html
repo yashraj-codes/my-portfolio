@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Raj Upadhyay – Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display for headings, Lato for body text -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       NOTEBOOK WRAPPER
+       The outer "desk" surface that holds the notebook
+  ====================================================== -->
+  <div class="desk">
+
+    <!-- Notebook container – holds all pages stacked together -->
+    <div class="notebook" id="notebook">
+
+      <!-- ────────────────────────────────────────────────
+           PAGE 1 – FRONT / COVER PAGE
+           Contains: Profile photo, Name, Personal Details
+      ──────────────────────────────────────────────── -->
+      <div class="page" id="page-1">
+
+        <!-- ── FRONT face of Page 1 (what you see first) ── -->
+        <div class="page-face front">
+
+          <!-- Ruled-paper lines (decorative) -->
+          <div class="ruled-lines"></div>
+
+          <!-- Red margin line -->
+          <div class="margin-line"></div>
+
+          <!-- Spiral binding holes -->
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <!-- ── Page Content ── -->
+          <div class="page-content">
+
+            <!-- Profile picture -->
+            <div class="profile-pic-wrapper">
+              <img
+                src="https://i.ibb.co/bjHJr0r9/IMG-20250208-134905.jpg"
+                alt="Profile Photo"
+                class="profile-pic"
+              />
+            </div>
+
+            <!-- Full name -->
+            <h1 class="name-heading">Yash Raj Upadhyay</h1>
+
+            <!-- Job title / tagline -->
+            <p class="tagline">Web Developer &amp; Software Engineer</p>
+
+            <!-- ── Personal Details Section ── -->
+            <h2 class="section-heading">Personal Details</h2>
+            <ul class="details-list">
+              <li>
+                <span class="detail-icon">📍</span>
+                <span>Ward no. 11 Krishna vihar colony,<br>
+                Pantnagar, Udham Singh Nagar, Uttarakhand</span>
+              </li>
+              <li>
+                <span class="detail-icon">✉️</span>
+                <a href="mailto:uyash374@gmail.com">uyash374@gmail.com</a>
+              </li>
+              <li>
+                <span class="detail-icon">📞</span>
+                <span>+91 7253938041</span>
+              </li>
+              <li>
+                <span class="detail-icon">💼</span>
+                <a href="https://www.linkedin.com/in/yash-raj-upadhyay-0533b0248/" target="_blank">
+                  My LinkedIn Profile
+                </a>
+              </li>
+            </ul>
+
+          </div>
+          <!-- /page-content -->
+
+          <!-- Navigation button to go to next page -->
+          <button class="nav-btn next-btn" data-target="2">
+            Turn Page ➜
+          </button>
+
+        </div>
+        <!-- /front face of page-1 -->
+
+        <!-- ── BACK face of Page 1 – ruled lines, margin & spiral only, NO text ── -->
+        <div class="page-face back">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+      </div>
+      <!-- /page-1 -->
+
+
+      <!-- ────────────────────────────────────────────────
+           PAGE 2 – EDUCATION & QUALIFICATION
+      ──────────────────────────────────────────────── -->
+      <div class="page" id="page-2">
+
+        <!-- ── FRONT face of Page 2 ── -->
+        <div class="page-face front">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="page-content">
+
+            <h1 class="page-title">Education &amp; Qualification</h1>
+
+            <!-- ── University ── -->
+            <div class="edu-block">
+              <h2 class="edu-name">Dev Bhoomi Uttarakhand University</h2>
+              <p class="edu-meta">
+                <span class="badge">Bachelor of Computer Applications (BCA)</span>
+                <span class="edu-place">📍 Dehradun, Uttarakhand</span>
+              </p>
+              <p class="edu-duration">2022 – 2025</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ── Class XII ── -->
+            <div class="edu-block">
+              <h2 class="edu-name">ARP Senior Secondary School</h2>
+              <p class="edu-meta">
+                <span class="badge">Class XII – Commerce</span>
+                <span class="edu-place">📍 Haldwani, Uttarakhand</span>
+              </p>
+              <p class="edu-duration">2020 – 2022 &nbsp;|&nbsp; Percentage: 60%</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ── Class X ── -->
+            <div class="edu-block">
+              <h2 class="edu-name">ARP Senior Secondary School</h2>
+              <p class="edu-meta">
+                <span class="badge">Class X</span>
+                <span class="edu-place">📍 Haldwani, Uttarakhand</span>
+              </p>
+              <p class="edu-duration">2019 – 2020 &nbsp;|&nbsp; Percentage: 70%</p>
+            </div>
+
+          </div>
+          <!-- /page-content -->
+
+          <div class="nav-group">
+            <button class="nav-btn prev-btn" data-target="1">⬅ Back</button>
+            <button class="nav-btn next-btn" data-target="3">Turn Page ➜</button>
+          </div>
+
+        </div>
+        <!-- /front face page-2 -->
+
+        <!-- ── BACK face of Page 2 – ruled lines, margin & spiral only, NO text ── -->
+        <div class="page-face back">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+      </div>
+      <!-- /page-2 -->
+
+
+      <!-- ────────────────────────────────────────────────
+           PAGE 3 – WORK EXPERIENCE
+      ──────────────────────────────────────────────── -->
+      <div class="page" id="page-3">
+
+        <!-- ── FRONT face of Page 3 ── -->
+        <div class="page-face front">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="page-content">
+
+            <h1 class="page-title">Work Experience</h1>
+
+            <!-- ── Job 1 ── -->
+            <div class="job-block">
+              <h2 class="company-name">Firstcry.com (Digital Age Retail Pvt. Ltd.)</h2>
+              <p class="job-meta">
+                <span class="badge">Operations Associate</span>
+                <span class="job-duration">📅 August 2025 – March 2026</span>
+              </p>
+              <ul class="job-desc">
+                <li>Handled customer queries through calls, emails, and chat support.</li>
+                <li>Assisted customers with order status, returns, replacements, and refunds.</li>
+                <li>Resolved customer complaints efficiently and maintained high customer satisfaction.</li>
+                <li>Coordinated with internal teams for quick issue resolution.</li>
+                <li>Maintained accurate customer records and updated service details in the system.</li>
+                <li>Provided product and service information to customers professionally.</li>
+                <li>Followed company policies and quality standards during customer interactions.</li>
+                <li>Managed multiple customer requests in a fast-paced work environment.</li>
+                <li>Ensured timely follow-up on pending customer issues.</li>
+                <li>Demonstrated strong communication and problem-solving skills.</li>
+              </ul>
+            </div>
+
+          </div>
+          <!-- /page-content -->
+
+          <div class="nav-group">
+            <button class="nav-btn prev-btn" data-target="2">⬅ Back</button>
+            <button class="nav-btn next-btn" data-target="4">Turn Page ➜</button>
+          </div>
+
+        </div>
+        <!-- /front face page-3 -->
+
+        <!-- ── BACK face of Page 3 – ruled lines, margin & spiral only, NO text ── -->
+        <div class="page-face back">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+      </div>
+      <!-- /page-3 -->
+
+
+      <!-- ────────────────────────────────────────────────
+           PAGE 4 – PROJECTS
+      ──────────────────────────────────────────────── -->
+      <div class="page" id="page-4">
+
+        <!-- ── FRONT face of Page 4 ── -->
+        <div class="page-face front">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="page-content">
+
+            <h1 class="page-title">Projects</h1>
+
+            <!-- ── Project 1 ── -->
+            <div class="project-block">
+              <h2 class="project-name">Personal Website (Portfolio)</h2>
+              <p class="project-tech">HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript</p>
+              <p class="project-desc">
+                A responsive notebook-style portfolio website split into 4 pages — Cover,
+                Education, Work Experience, and Projects — with a smooth paper-flip animation
+                when turning pages. Built in clean, well-commented HTML, CSS, and JS with
+                keyboard, swipe, and dot-indicator navigation.
+              </p>
+            </div>
+
+          </div>
+          <!-- /page-content -->
+
+          <div class="nav-group">
+            <button class="nav-btn prev-btn" data-target="3">⬅ Back</button>
+            <span class="end-label">📖 End of Portfolio</span>
+          </div>
+
+        </div>
+        <!-- /front face page-4 -->
+
+        <!-- ── BACK face of Page 4 – ruled lines, margin & spiral only, NO text ── -->
+        <div class="page-face back">
+          <div class="ruled-lines"></div>
+          <div class="margin-line"></div>
+          <div class="spiral">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+      </div>
+      <!-- /page-4 -->
+
+    </div>
+    <!-- /notebook -->
+
+    <!-- Page indicator dots at the bottom -->
+    <div class="page-indicator" id="page-indicator">
+      <span class="dot active" data-page="1"></span>
+      <span class="dot" data-page="2"></span>
+      <span class="dot" data-page="3"></span>
+      <span class="dot" data-page="4"></span>
+    </div>
+
+  </div>
+  <!-- /desk -->
+
+  <!-- Main JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
